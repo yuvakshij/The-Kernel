@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Kernel - Tech News & College Updates</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">The Kernel</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#tech-news">Tech News</a></li>
+                <li><a href="#club-news">Club News</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    Your Campus Tech Hub
+                </span>
+                <h1>Stay Ahead in Tech</h1>
+                <p>Curated tech news and college tech club updates to keep you informed about the ever-evolving technology landscape.</p>
+                <a href="#tech-news" class="hero-btn">
+                    Explore Articles
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro">
+        <div class="container">
+            <p>The Kernel is your go-to source for staying updated with the latest in technology and what's happening in your college's tech community.</p>
+        </div>
+    </section>
+
+    <!-- Tech News Section -->
+    <section class="section" id="tech-news">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tech News</h2>
+                <p>Latest updates from the tech world</p>
+            </div>
+            <div class="articles-grid" id="tech-articles">
+            </div>
+        </div>
+    </section>
+
+    <!-- Club News Section -->
+    <section class="section club-section" id="club-news">
+        <div class="container">
+            <div class="section-header">
+                <h2>Club News</h2>
+                <p>Updates from college tech clubs</p>
+            </div>
+            <div class="articles-grid" id="club-articles">
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="section" id="events">
+        <div class="container">
+            <div class="section-header">
+                <h2>Upcoming Events</h2>
+                <p>Don't miss out on tech events</p>
+            </div>
+            <div class="events-list" id="events-list">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>About The Kernel</h2>
+                <p>The Kernel is a blog dedicated to keeping college students informed about the latest tech trends and their college tech club activities. Our mission is to bridge the gap between students and the ever-evolving tech industry.</p>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Articles</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Clubs Covered</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Readers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated</h2>
+                <p>Get the latest tech news and club updates delivered to your inbox</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">
+                        Subscribe
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>The Kernel</h3>
+                    <p>Your campus tech news hub</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#tech-news">Tech News</a></li>
+                        <li><a href="#club-news">Club News</a></li>
+                        <li><a href="#events">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p>Have suggestions or want to contribute?</p>
+                    <a href="mailto:hello@thekernel.edu" class="contact-link">hello@thekernel.edu →</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Kernel. For educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
