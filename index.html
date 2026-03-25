@@ -16,6 +16,7 @@
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#tech-news">Tech News</a></li>
                 <li><a href="#club-news">Club News</a></li>
+                <li><a href="#archive">Archive</a></li>
                 <li><a href="#events">Events</a></li>
                 <li><a href="#about">About</a></li>
             </ul>
@@ -89,6 +90,33 @@
                 <p>Don't miss out on tech events</p>
             </div>
             <div class="events-list" id="events-list">
+            </div>
+        </div>
+    </section>
+
+    <!-- Archive Section -->
+    <section class="section archive-section" id="archive">
+        <div class="container">
+            <div class="section-header">
+                <h2>Archive</h2>
+                <p>Browse all articles</p>
+            </div>
+            <div class="archive-controls">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="archiveSearch" placeholder="Search articles...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="tech">Tech News</button>
+                    <button class="filter-btn" data-filter="club">Club News</button>
+                </div>
+            </div>
+            <div class="archive-count" id="archiveCount"></div>
+            <div class="articles-grid" id="archive-articles">
             </div>
         </div>
     </section>

@@ -1,4 +1,37 @@
-// Sample Data - Tech Articles
+/*
+=============================================================================
+HOW TO ADD NEW POSTS
+=============================================================================
+
+To add a new article, copy the template below and paste it into either:
+- techArticles array (for Tech News)
+- clubArticles array (for Club News)
+
+--- TEMPLATE ---
+{
+    title: "Your Article Title Here",
+    excerpt: "Brief summary of the article (1-2 sentences)...",
+    image: "https://example.com/image.jpg",
+    category: "tech",  // use "tech" for Tech News, "club" for Club News
+    date: "Mar 25, 2026",
+    readTime: "2 min read"  // keep it under 2 min for quick reads
+},
+--- END TEMPLATE ---
+
+EXAMPLE - Adding a Tech News post:
+{
+    title: "New AI Tool Released",
+    excerpt: "OpenAI just released GPT-5 with amazing new features...",
+    image: "https://images.unsplash.com/photo-123456?w=600&h=400&fit=crop",
+    category: "tech",
+    date: "Mar 25, 2026",
+    readTime: "2 min read"
+},
+
+=============================================================================
+*/
+
+// Tech Articles - Add new posts here
 const techArticles = [
     {
         title: "AI and Machine Learning: Reshaping the Tech Industry",
@@ -26,7 +59,7 @@ const techArticles = [
     }
 ];
 
-// Sample Data - Club Articles
+// Club Articles - Add new posts here
 const clubArticles = [
     {
         title: "GDG Campus Club Announces Annual Hackathon",
@@ -54,7 +87,7 @@ const clubArticles = [
     }
 ];
 
-// Sample Data - Events
+// Events Data
 const events = [
     {
         title: "Introduction to AI and Machine Learning",
@@ -78,6 +111,9 @@ const events = [
         tag: "Guest Talk"
     }
 ];
+
+// Combine all articles for archive
+const allArticles = [...techArticles, ...clubArticles];
 
 // Render Tech Articles
 function renderTechArticles() {
@@ -115,6 +151,79 @@ function renderClubArticles() {
             </div>
         </article>
     `).join('');
+}
+
+// Render Archive
+function renderArchive(articles = allArticles) {
+    const container = document.getElementById('archive-articles');
+    const countDisplay = document.getElementById('archiveCount');
+    
+    if (articles.length === 0) {
+        container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0;">No articles found matching your search.</p>';
+        countDisplay.textContent = '0 articles';
+        return;
+    }
+    
+    countDisplay.textContent = `${articles.length} article${articles.length !== 1 ? 's' : ''}`;
+    
+    container.innerHTML = articles.map(article => `
+        <article class="article-card">
+            <img src="${article.image}" alt="${article.title}" class="article-image">
+            <div class="article-content">
+                <span class="article-category ${article.category}">${article.category === 'tech' ? 'Tech' : 'Club'}</span>
+                <h3>${article.title}</h3>
+                <p>${article.excerpt}</p>
+                <div class="article-meta">
+                    <span>${article.date}</span>
+                    <span>${article.readTime}</span>
+                </div>
+            </div>
+        </article>
+    `).join('');
+}
+
+// Archive Search & Filter
+function setupArchive() {
+    const searchInput = document.getElementById('archiveSearch');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function filterArticles() {
+        let filtered = allArticles;
+
+        // Apply category filter
+        if (currentFilter !== 'all') {
+            filtered = filtered.filter(article => article.category === currentFilter);
+        }
+
+        // Apply search filter
+        if (currentSearch) {
+            const searchLower = currentSearch.toLowerCase();
+            filtered = filtered.filter(article => 
+                article.title.toLowerCase().includes(searchLower) ||
+                article.excerpt.toLowerCase().includes(searchLower)
+            );
+        }
+
+        renderArchive(filtered);
+    }
+
+    // Search input listener
+    searchInput.addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        filterArticles();
+    });
+
+    // Filter button listeners
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            filterArticles();
+        });
+    });
 }
 
 // Render Events
@@ -182,8 +291,10 @@ function setupSmoothScroll() {
 document.addEventListener('DOMContentLoaded', () => {
     renderTechArticles();
     renderClubArticles();
+    renderArchive();
     renderEvents();
     setupMenu();
     setupNewsletter();
     setupSmoothScroll();
+    setupArchive();
 });
